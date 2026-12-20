@@ -1,7 +1,7 @@
     <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="vendor/cookieconsent-3.1.0/cookieconsent.min.css" />
+    <script src="vendor/cookieconsent-3.1.0/cookieconsent.min.js"></script>
+    <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.css">
     <footer>
         <div class="overflow-hidden primary-background text-reg">
             <div class="position-relative container-xl">
@@ -20,8 +20,8 @@
                                 </a>
                                 <p>
                                     Luklog sp z o.o. <br>
-                                    ul. Cieleśnica 14/1<br>
-                                    21-504 Cieleśnica, Polska<br>
+                                    Cieleśnica 14/1<br>
+                                    21-504 Rokitno, Polska<br>
                                     NIP: 5372661663
                                 </p>
                             </div>
@@ -76,17 +76,17 @@
                 },
                 "theme": "classic",
                 "content": {
-                    "message": "This website uses cookies to improve your experience.",
-                    "deny": "Deny",
-                    "dismiss": "Allow only essentials",
-                    "allow": "Allow all",
-                    "link": "Learn more",
+                    "message": "Ta strona korzysta z plików cookie.",
+                    "deny": "Odrzuć",
+                    "dismiss": "Tylko niezbędne",
+                    "allow": "Zezwól na wszystkie",
+                    "link": "Polityka prywatności",
                     "href": "privacy-policy.html"
                 },
                 "type": "opt-in",
                 "layout": "basic",
                 "elements": {
-                    "messagelink": '<span id="cookieconsent:desc" class="cc-message">{{message}} <a aria-label="learn more about cookies" tabindex="0" class="cc-link" href="{{href}}" target="_blank" rel="noopener noreferrer">{{link}}</a></span>',
+                    "messagelink": '<span id="cookieconsent:desc" class="cc-message">{{message}} <a aria-label="Polityka prywatności – informacje o plikach cookie" tabindex="0" class="cc-link" href="{{href}}" target="_blank" rel="noopener noreferrer">{{link}}</a></span>',
                     "deny": '<button type="button" class="cc-btn cc-deny">{{deny}}</button>',
                     "dismiss": '<button type="button" class="cc-btn cc-dismiss">{{dismiss}}</button>',
                     "allow": '<button type="button" class="cc-btn cc-allow">{{allow}}</button>'

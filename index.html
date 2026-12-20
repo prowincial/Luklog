@@ -4,15 +4,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luklog</title>
+  <meta name="description" content="LUKLOG Sp. z o.o. – na rynku od 2017 roku. Transport krajowy i międzynarodowy, spedycja i logistyka: przewozimy ładunki w Unii Europejskiej i do innych państw.">
+  <title>Transport, spedycja i logistyka – Luklog</title>
+  <link rel="alternate" hreflang="pl" href="https://luklog.pl/">
+  <link rel="alternate" hreflang="en" href="https://luklog.pl/en/">
+  <link rel="alternate" hreflang="x-default" href="https://luklog.pl/">
   <link rel="icon" href="media/favicon.webp">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
+  <link href="vendor/fonts/raleway.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.css">
+  <link href="vendor/bootstrap-5.0.0-beta2/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/service.css">
   <link rel="stylesheet" href="css/index.css">
-  <script src="https://code.jquery.com/jquery-3.3.1.js"
+</head>
+
+<body>
+  <div id="header"></div>
+
+  <main class="service-page home-page">
+    <section class="service-hero home-hero" style="--service-hero-position: 68% 50%" aria-labelledby="welcome-title">
+      <img class="service-hero__img" src="media/home-hero.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      <div class="container-xl service-hero__content">
+        <div class="service-hero__inner">
+          <h1 class="service-hero__title" id="welcome-title">Eksperci w <br> branży logistyki</h1>
+          <p class="service-hero__lead">Jesteśmy na rynku od 2017 roku. Zajmujemy się spedycją, transportem krajowym i międzynarodowym oraz logistyką.</p>
+          <div class="home-hero__actions">
+            <a class="btn btn-light btn-lg" href="contact.html">Skontaktuj się</a>
+            <a class="btn btn-outline-light btn-lg" href="#uslugi">Nasze usługi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section service-section--light" id="uslugi" aria-labelledby="services-title">
+      <div class="container-xl">
+        <div class="home-head">
+          <h2 class="service-title" id="services-title">Czym się zajmujemy</h2>
+          <p class="service-text">Proponujemy profesjonalne rozwiązania w branży logistyki. Przewozimy ładunki na terenie Unii Europejskiej i innych państw na całym świecie.</p>
+        </div>
+        <ul class="home-services">
+          <li>
+            <a class="home-service" href="spedycja.html">
+              <span class="home-service__media"><img class="home-service__img" src="media/service-spedycja.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"></span>
+              <span class="home-service__body">
+                <i class="bi bi-diagram-3 home-service__icon" aria-hidden="true"></i>
+                <span class="home-service__title">Spedycja</span>
+                <span class="home-service__text">Organizacja i nadzór nad transportem, także ładunków ADR.</span>
+                <span class="home-service__more" aria-hidden="true">Czytaj więcej <i class="bi bi-arrow-right"></i></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="home-service" href="transport-krajowy.html">
+              <span class="home-service__media"><img class="home-service__img" src="media/service-krajowy.webp" alt="" width="1000" height="666" loading="lazy" decoding="async"></span>
+              <span class="home-service__body">
+                <i class="bi bi-truck home-service__icon" aria-hidden="true"></i>
+                <span class="home-service__title">Transport krajowy</span>
+                <span class="home-service__text">Przewozy drogowe na terenie Polski.</span>
+                <span class="home-service__more" aria-hidden="true">Czytaj więcej <i class="bi bi-arrow-right"></i></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="home-service" href="transport-miedzynarodowy.html">
+              <span class="home-service__media"><img class="home-service__img" src="media/service-miedzynarodowy.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"></span>
+              <span class="home-service__body">
+                <i class="bi bi-globe-europe-africa home-service__icon" aria-hidden="true"></i>
+                <span class="home-service__title">Transport międzynarodowy</span>
+                <span class="home-service__text">Transport drogowy po trasach międzynarodowych.</span>
+                <span class="home-service__more" aria-hidden="true">Czytaj więcej <i class="bi bi-arrow-right"></i></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="home-service" href="logistyka.html">
+              <span class="home-service__media"><img class="home-service__img" src="media/service-logistyka.webp" alt="" width="1000" height="665" loading="lazy" decoding="async"></span>
+              <span class="home-service__body">
+                <i class="bi bi-box-seam home-service__icon" aria-hidden="true"></i>
+                <span class="home-service__title">Logistyka</span>
+                <span class="home-service__text">Kontrola logistyki i całego łańcucha dostaw.</span>
+                <span class="home-service__more" aria-hidden="true">Czytaj więcej <i class="bi bi-arrow-right"></i></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="service-section service-section--white" aria-labelledby="steps-title">
+      <div class="container-xl">
+        <div class="home-head">
+          <h2 class="service-title" id="steps-title">Jak pracujemy?</h2>
+          <p class="service-text">Specjalizujemy się w organizacji transportu kontenerów każdego typu. Pracujemy dla firm w całej Europie.</p>
+        </div>
+        <ol class="home-steps">
+          <li class="home-step">
+            <span class="home-step__badge" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+            <h3 class="home-step__title">Otrzymujemy informację o zamówieniu</h3>
+          </li>
+          <li class="home-step">
+            <span class="home-step__badge" aria-hidden="true"><i class="bi bi-signpost-split"></i></span>
+            <h3 class="home-step__title">Dobieramy transport i drogę</h3>
+          </li>
+          <li class="home-step">
+            <span class="home-step__badge" aria-hidden="true"><i class="bi bi-truck"></i></span>
+            <h3 class="home-step__title">Podpisujemy umowę i wysyłamy transport</h3>
+          </li>
+          <li class="home-step">
+            <span class="home-step__badge" aria-hidden="true"><i class="bi bi-house-check"></i></span>
+            <h3 class="home-step__title">Zamówienie dostarczone!</h3>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="service-cta">
+      <div class="container-xl service-cta__inner">
+        <div>
+          <h2 class="service-cta__title">Chcą Państwo z nami współpracować?</h2>
+          <p class="service-cta__text">Prosimy opisać ładunek i trasę – przygotujemy ofertę dopasowaną do Państwa potrzeb.</p>
+        </div>
+        <a class="btn btn-light btn-lg" href="contact.html">Skontaktuj się</a>
+      </div>
+    </section>
+
+    <section class="service-section service-section--light" aria-labelledby="logist-title">
+      <div class="container-xl">
+        <div class="service-split">
+          <div class="service-split__media">
+            <img class="service-split__img" src="media/home-logistyka-2.webp" alt="Czerwony ciągnik siodłowy na placu przed magazynem" width="1000" height="667" loading="lazy" decoding="async">
+          </div>
+          <div class="service-split__body">
+            <h2 class="service-title" id="logist-title">Luklog to logistyka</h2>
+            <p class="service-text">Podejmujemy się realizacji transportu zarówno niewielkich, jak i wielkogabarytowych towarów, dbając o terminowe doręczenie oraz atrakcyjne ceny.</p>
+            <div class="home-actions">
+              <a class="btn btn-outline-primary btn-lg" href="logistyka.html">Czytaj więcej</a>
+              <a class="home-link" href="about.html">O firmie<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="vendor/jquery-3.3.1/jquery-3.3.1.js"
     integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60=" crossorigin="anonymous"></script>
   <script>
     $(function () {
@@ -20,136 +157,6 @@
       $("#footer").load("footer.html");
     });
   </script>
-</head>
-
-<body>
-  <div id="header"></div>
-  <main>
-  <div class="position-relative overflow-hidden text-reg welcome-bg">
-    <div class="container-xl welcome">
-      <h1 id="welcome-title" class="mb-4">Eksperci w <br> branży logistyki</h1>
-      <p class="mb-5 sub">Jesteśmy na rynku od 2017 roku</p>
-      <a class="btn btn-light btn-lg" href="contact.html">Skontaktuj się</a>
-    </div>
-  </div>
-  <div class="position-relative overflow-hidden bg-light text-reg">
-    <div class="container-xl s1">
-      <div class="text-center">
-        <h2 class="s1-title mx-auto mb-4">Czym się zajmujemy</h2>
-        <p class="mb-5 sub">Proponujemy profesjonalne rozwiązania w branży logistyki</p>
-      </div>
-      <div class="row justify-content-center">
-        <div class="s1-card col-xs-3 me-4">
-          <img class="s1-card-image mb-3" src="media/transport.svg" alt="" width="60" height="60">
-          <p class="s1-card-header mb-4">Transport</p>
-          <hr class="s1-card-hr mb-4">
-          <p>Przewozimy ładunki na terenie Unii Europejskiej i innych państw na całym świecie.</p>
-        </div>
-        <div class="s1-card col-xs-3 me-4">
-          <img class="s1-card-image mb-3" src="media/spedycja.svg" alt="" width="60" height="60">
-          <p class="s1-card-header mb-4">Spedycja</p>
-          <hr class="s1-card-hr mb-4">
-          <p>Nasza specjalizacja szybki przewóz przesyłek z gwarancją dostarczenia.</p>
-        </div>
-        <div class="s1-card col-xs-3 me-4">
-          <img class="s1-card-image mb-3" src="media/logistyka.svg" alt="" width="60" height="60">
-          <p class="s1-card-header mb-4">Logistyka</p>
-          <hr class="s1-card-hr mb-4">
-          <p>Kontrola logistyki oraz całego łańcuchu dostaw do Państwa przedsiębiorstwa.</p>
-        </div>
-        <div class="s1-card col-xs-3 me-4">
-          <img class="s1-card-image mb-3" src="media/cow.svg" alt="" width="60" height="60">
-          <p class="s1-card-header mb-4">Livestock</p>
-          <hr class="s1-card-hr mb-4">
-          <p>Livestock logistyka do tego celu służy automatyczna waga.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="position-relative overflow-hidden bg-light text-reg">
-    <div class="container-xl">
-      <div class="row justify-content-between my-5">
-        <div class="col-md-6">
-          <div class="row s2-card-s my-4 d-flex align-items-end" id="s2-card-s3">
-            <a href="spedycja.html" class="s2-card-header">Spedycja</a>
-            <a href="spedycja.html" class="s2-card-more" aria-hidden="true" tabindex="-1">Czytaj więcej <i class="bi bi-arrow-right-short"></i></a>
-          </div>
-          <div class="row s2-card-s d-flex align-items-end" id="s2-card-s4">
-            <a href="livestock.html" class="s2-card-header">Livestock</a>
-            <a href="livestock.html" class="s2-card-more" aria-hidden="true" tabindex="-1">Czytaj więcej <i class="bi bi-arrow-right-short"></i></a>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="row s2-card-s my-4 d-flex align-items-end" id="s2-card-s1">
-            <a href="spedycja.html" class="s2-card-header">Transport krajowy</a>
-            <a href="spedycja.html" class="s2-card-more" aria-hidden="true" tabindex="-1">Czytaj więcej <i class="bi bi-arrow-right-short"></i></a>
-          </div>
-          <div class="row s2-card-s d-flex align-items-end" id="s2-card-s2">
-            <a href="about.html#logist" class="s2-card-header">Logistyka</a>
-            <a href="about.html#logist" class="s2-card-more" aria-hidden="true" tabindex="-1">Czytaj więcej <i class="bi bi-arrow-right-short"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="position-relative overflow-hidden prim-bg text-reg">
-    <div class="container-xl">
-      <div class="row my-5 justify-content-between">
-        <div class="col-md-6 my-auto me-4">
-          <h2 class="s3-title mb-4">Jak pracujemy?</h2>
-          <p class="sub-white">Specjalizujemy się w organizacji transportu kontenerów każdego typu. Pracujemy dla firm w całej Europie.</p>
-        </div>
-        <div class="col-md-6 row my-auto">
-          <div class="col-md-10">
-            <div class="row mb-5">
-              <div class="col-2"><img src="media/mail.svg" alt=""></div>
-              <div class="col-md-10 my-auto">
-                <p class="my-auto sub-white">Otrzymujemy informację o zamówieniu</p>
-              </div>
-            </div>
-            <div class="row mb-5">
-              <div class="col-2"><img src="media/droga.svg" alt=""></div>
-              <div class="col-md-10 my-auto">
-                <p class="my-auto sub-white">Dobieramy transport i drogę</p>
-              </div>
-            </div>
-            <div class="row mb-5">
-              <div class="col-2"><img src="media/truck.svg" alt=""></div>
-              <div class="col-md-10 my-auto">
-                <p class="my-auto sub-white">Podpisujemy umowę i wysyłamy transport</p>
-              </div>
-            </div>
-            <div class="row mb-5">
-              <div class="col-2"><img src="media/przesylka.svg" alt=""></div>
-              <div class="col-md-10 my-auto">
-                <p class="my-auto sub-white">Zamówienie dostarczone!</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-2">
-            <img src="media/pasek.svg" alt="" class="align-items-end" height="400">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="position-relative overflow-hidden bg-light text-reg">
-    <div class="container-xl">
-      <div class="row my-5 justify-content-between">
-        <div class="col-md-6 s4-comp me-5">
-          <div class="s4-comp-solid"></div>
-          <div class="s4-comp-img"></div>
-        </div>
-        <div class="col-md-6 my-auto ms-5">
-          <h2 class="s1-title mb-4">Luklog to logistyka</h2>
-          <p class="sub mb-5">Podejmujemy się realizacji transportu zarówno niewielkich, jak i wielkogabarytowych towarów, gwarantując terminowe doręczenie oraz atrakcyjne ceny.</p>
-          <a class="btn btn-outline-primary" href="about.html#logist">Czytaj więcej</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  </main>
-  <div id="footer"></div>
 </body>
 
 </html>

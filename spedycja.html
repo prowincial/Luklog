@@ -4,59 +4,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Spedycja - Luklog">
-  <meta name="keywords" content="logistics, transport, spedycja, logistyka, Luklog">
-  <title>Spedycja</title>
+  <meta name="description" content="Spedycja drogowa: organizujemy i nadzorujemy przewozy w kraju i za granicą, dobieramy przewoźnika i pojazd, obsługujemy ładunki ADR. Luklog – od 2017 roku.">
+  <meta name="keywords" content="spedycja, spedycja drogowa, organizacja transportu, transport towarów, kontenery, ładunki ADR, Luklog">
+  <title>Spedycja – Luklog</title>
+  <link rel="alternate" hreflang="pl" href="https://luklog.pl/spedycja.html">
+  <link rel="alternate" hreflang="en" href="https://luklog.pl/en/spedycja.html">
+  <link rel="alternate" hreflang="x-default" href="https://luklog.pl/spedycja.html">
   <link rel="icon" href="media/favicon.webp">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/about.css">
-  <link rel="stylesheet" href="css/spedycja.css?version=2">
+  <link href="vendor/fonts/raleway.css" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/bootstrap-icons-1.13.2/bootstrap-icons.css">
+  <link href="vendor/bootstrap-5.0.0-beta2/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/service.css">
 </head>
 
 <body>
   <div id="header"></div>
 
-  <main>
-    <section class="position-relative overflow-hidden text-reg welcome-bg-spedycja">
-      <div class="container-xl welcome-spedycja">
-        <h1 id="welcome-title-spedycja" class="mb-4">Spedycja</h1>
+  <main class="service-page">
+    <section class="service-hero" style="--service-hero-position: 80% 50%" aria-labelledby="service-title">
+      <img class="service-hero__img" src="media/service-spedycja-hero.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      <div class="container-xl service-hero__content">
+        <div class="service-hero__inner">
+          <h1 class="service-hero__title" id="service-title">Spedycja</h1>
+          <p class="service-hero__lead">Organizujemy i nadzorujemy przewozy drogowe Państwa towarów i kontenerów – w kraju i za granicą, także ładunków ADR.</p>
+          <a class="btn btn-light btn-lg" href="contact.html">Skontaktuj się</a>
+        </div>
       </div>
     </section>
 
-    <section class="overflow-hidden bg-light text-reg">
-      <div class="container-xl spedycja_shape">
-        <h2 class="h1 s1-title my-5">Zapewniamy spedycję</h2>
-        <div class="s1_text_shape my-5">
-          <p class="sub s1_text my-5">Nasza firma przygotowała ofertę transportu lądowego towarów i kontenerów, która w pełni zaspokoi Państwa potrzeby.</p>
+    <section class="service-section service-section--white">
+      <div class="container-xl">
+        <div class="service-intro">
+          <h2 class="service-title">Zapewniamy spedycję</h2>
+          <p class="service-text">Spedycja to organizacja przewozu w imieniu klienta. Przygotowaliśmy ofertę transportu lądowego towarów i kontenerów: planujemy przewóz, wybieramy przewoźnika i pojazd, przygotowujemy dokumenty i nadzorujemy transport aż do rozładunku.</p>
+          <p class="service-text">Na rynku działamy od 2017 roku. Obsługujemy przewozy drobnicowe i całopojazdowe na trasach krajowych i międzynarodowych. Zamiast samodzielnie szukać przewoźnika i pilnować każdego etapu, mają Państwo po naszej stronie jednego opiekuna zlecenia, który zna wszystkie szczegóły przewozu.</p>
         </div>
-        <div class="row s2_shape">
-          <div class="col-12 col-md-5 my-3">
-            <div class="s2_img"></div>
+      </div>
+    </section>
+
+    <section class="service-section service-section--light">
+      <div class="container-xl">
+        <div class="service-features__head">
+          <h2 class="service-title">Co obejmuje usługa</h2>
+          <p class="service-text">Przejmujemy organizację przewozu, a Państwo mogą skupić się na własnej pracy.</p>
+        </div>
+        <ul class="service-features__grid">
+          <li class="service-feature">
+            <i class="bi bi-truck-front service-feature__icon" aria-hidden="true"></i>
+            <h3 class="service-feature__title">Wybór przewoźnika i pojazdu</h3>
+            <p class="service-feature__text">Przewoźnika i rodzaj pojazdu dobieramy do towaru, trasy i terminu, tak aby przewóz przebiegł sprawnie.</p>
+          </li>
+          <li class="service-feature">
+            <i class="bi bi-map service-feature__icon" aria-hidden="true"></i>
+            <h3 class="service-feature__title">Trasy krajowe i międzynarodowe</h3>
+            <p class="service-feature__text">Organizujemy transport drogowy w Polsce, na terenie Unii Europejskiej i do innych państw.</p>
+          </li>
+          <li class="service-feature">
+            <i class="bi bi-box2 service-feature__icon" aria-hidden="true"></i>
+            <h3 class="service-feature__title">Towary i kontenery</h3>
+            <p class="service-feature__text">Zajmujemy się transportem lądowym ładunków drobnicowych i całopojazdowych oraz kontenerów.</p>
+          </li>
+          <li class="service-feature">
+            <i class="bi bi-exclamation-triangle service-feature__icon" aria-hidden="true"></i>
+            <h3 class="service-feature__title">Ładunki ADR</h3>
+            <p class="service-feature__text">Specjalizujemy się w organizacji przewozów materiałów niebezpiecznych – zawsze zgodnie z przepisami umowy europejskiej ADR.</p>
+          </li>
+          <li class="service-feature">
+            <i class="bi bi-file-earmark-check service-feature__icon" aria-hidden="true"></i>
+            <h3 class="service-feature__title">Formalności i dokumenty</h3>
+            <p class="service-feature__text">Zajmujemy się zleceniami dla przewoźników i dokumentami przewozowymi, dzięki czemu mają Państwo mniej formalności.</p>
+          </li>
+          <li class="service-feature">
+            <i class="bi bi-eye service-feature__icon" aria-hidden="true"></i>
+            <h3 class="service-feature__title">Nadzór nad przewozem</h3>
+            <p class="service-feature__text">Pilnujemy przebiegu transportu od załadunku do rozładunku i informujemy Państwa o każdej istotnej zmianie.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="service-section service-section--white">
+      <div class="container-xl">
+        <div class="service-split service-split--reverse">
+          <div class="service-split__media">
+            <img class="service-split__img" src="media/service-spedycja.webp" alt="Bok naczepy z trzema osiami, zbliżenie" width="1000" height="667" loading="lazy" decoding="async">
           </div>
-          <div class="col-12 col-md-7 my-3">
-            <h3 class="s2_text my-5">Transport towaru</h3>
-            <p class="s1_text">W ramach usług organizacji i nadzorowania transportu zapewniamy bezpieczny i profesjonalny transport drogowy po trasach krajowych i międzynarodowych – dlatego niezależnie od kierunku dostawy możesz nam bezgranicznie zaufać! Zapewniamy wysoką jakość usług z zakresu transportu drobnicowego i całopojazdowego w skali krajowej oraz międzynarodowej. Korzystając z naszych usług, mogą Państwo liczyć na terminowość dostaw i konkurencyjne ceny. Serdecznie zapraszamy do współpracy!</p>
+          <div class="service-split__body">
+            <h2 class="service-title">Jak pracujemy?</h2>
+            <p class="service-text">Prowadzimy zlecenie w Państwa imieniu – od pierwszych ustaleń aż po rozładunek u odbiorcy.</p>
+            <ol class="service-steps">
+              <li class="service-step">
+                <h3 class="service-step__title">Zapytanie</h3>
+                <p class="service-step__text">Przekazują nam Państwo szczegóły przewozu: rodzaj towaru lub kontenera, miejsce i termin załadunku oraz adres dostawy. Przy ładunkach ADR prosimy także o klasę i numer UN.</p>
+              </li>
+              <li class="service-step">
+                <h3 class="service-step__title">Oferta i wybór przewoźnika</h3>
+                <p class="service-step__text">Przygotowujemy wycenę, a po jej akceptacji wybieramy przewoźnika i pojazd odpowiedni do ładunku i trasy.</p>
+              </li>
+              <li class="service-step">
+                <h3 class="service-step__title">Realizacja i nadzór</h3>
+                <p class="service-step__text">Koordynujemy załadunek, przekazujemy przewoźnikowi wszystkie ustalenia i pilnujemy przebiegu transportu. O postępach informujemy Państwa na bieżąco.</p>
+              </li>
+              <li class="service-step">
+                <h3 class="service-step__title">Dostawa</h3>
+                <p class="service-step__text">Po rozładunku u odbiorcy potwierdzamy Państwu dostawę i zamykamy zlecenie.</p>
+              </li>
+            </ol>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="service-cta">
+      <div class="container-xl service-cta__inner">
         <div>
-          <h3 class="s2_text mb-4">Ładunki ADR</h3>
-          <p class="s1_text">Specjalizujemy się w transporcie materiałów niebezpiecznych. Organizujemy przewozy ładunków niebezpiecznych zgodnie z przepisami umowy europejskiej ADR – dla nas nie ma rzeczy niemożliwych, ale zawsze i wszędzie przestrzegamy prawa!</p>        
+          <h2 class="service-cta__title">Mają Państwo pytania o spedycję?</h2>
+          <p class="service-cta__text">Prosimy opisać ładunek i trasę – przygotujemy ofertę dopasowaną do Państwa potrzeb.</p>
         </div>
-        <div class="mb-5">
-          <h3 class="s2_text mt-5 mb-4">Masz pytania?</h3>
-          <a class="btn btn-primary s2-button" href="contact.html">Skontaktuj się</a>         
-        </div>
+        <a class="btn btn-light btn-lg" href="contact.html">Skontaktuj się</a>
+      </div>
+    </section>
+
+    <section class="service-section service-section--light">
+      <div class="container-xl">
+        <h2 class="service-title">Inne usługi</h2>
+        <ul class="service-links">
+          <li>
+            <a class="service-link" href="transport-krajowy.html">
+              <i class="bi bi-truck service-link__icon" aria-hidden="true"></i>
+              <span class="service-link__title">Transport krajowy</span>
+              <span class="service-link__text">Przewozy drogowe na terenie Polski.</span>
+              <span class="service-link__more" aria-hidden="true">Czytaj więcej <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </li>
+          <li>
+            <a class="service-link" href="transport-miedzynarodowy.html">
+              <i class="bi bi-globe-europe-africa service-link__icon" aria-hidden="true"></i>
+              <span class="service-link__title">Transport międzynarodowy</span>
+              <span class="service-link__text">Transport drogowy po trasach międzynarodowych.</span>
+              <span class="service-link__more" aria-hidden="true">Czytaj więcej <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </li>
+          <li>
+            <a class="service-link" href="logistyka.html">
+              <i class="bi bi-box-seam service-link__icon" aria-hidden="true"></i>
+              <span class="service-link__title">Logistyka</span>
+              <span class="service-link__text">Kontrola logistyki i całego łańcucha dostaw.</span>
+              <span class="service-link__more" aria-hidden="true">Czytaj więcej <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
   <div id="footer"></div>
 
-  <script src="https://code.jquery.com/jquery-3.3.1.js" integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.3.0/mdb.min.js"></script>
+  <script src="vendor/jquery-3.3.1/jquery-3.3.1.js" integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60=" crossorigin="anonymous"></script>
+  <script src="vendor/mdb-ui-kit-3.3.0/mdb.min.js"></script>
   <script>
     $(function () {
       $("#header").load("header.html");

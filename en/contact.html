@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact LUKLOG Sp. z o.o.: office in Cieleśnica, 21-504 Rokitno, Poland, phone +48 574 317 777, email info@luklog.pl, or send a message using the contact form.">
+  <title>Contact – Luklog</title>
+  <link rel="alternate" hreflang="pl" href="https://luklog.pl/contact.html">
+  <link rel="alternate" hreflang="en" href="https://luklog.pl/en/contact.html">
+  <link rel="alternate" hreflang="x-default" href="https://luklog.pl/contact.html">
+  <link rel="icon" href="../media/favicon.webp">
+  <link href="../vendor/fonts/raleway.css" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/bootstrap-icons-1.13.2/bootstrap-icons.css">
+  <link href="../vendor/bootstrap-5.0.0-beta2/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+  <link rel="stylesheet" href="../css/service.css">
+  <link rel="stylesheet" href="../css/company.css">
+  <link rel="stylesheet" href="../css/contact.css">
+  <script src="../js/contact-form.js" defer></script>
+</head>
+
+<body>
+  <div id="header"></div>
+
+  <main class="service-page">
+    <section class="service-hero contact-hero" style="--service-hero-position: 35% 50%" aria-labelledby="service-title">
+      <img class="service-hero__img" src="../media/contact.webp" alt="" width="5992" height="908" fetchpriority="high" decoding="async">
+      <div class="container-xl service-hero__content">
+        <div class="service-hero__inner">
+          <h1 class="service-hero__title" id="service-title">Contact</h1>
+          <p class="service-hero__lead">You are warmly welcome to contact us. We are at your disposal.</p>
+          <a class="btn btn-light btn-lg" href="#formularz">Send us a message</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="service-section service-section--light">
+      <div class="container-xl">
+        <div class="contact-layout">
+          <section class="contact-info" aria-labelledby="contact-info-title">
+            <h2 class="service-title" id="contact-info-title">Contact details</h2>
+            <ul class="contact-cards">
+              <li class="contact-card">
+                <i class="bi bi-geo-alt contact-card__icon" aria-hidden="true"></i>
+                <div>
+                  <h3 class="contact-card__title">Office</h3>
+                  <p class="contact-card__text">Cieleśnica 14/1<br>21-504 Rokitno, Poland</p>
+                  <a class="contact-card__more" href="https://maps.app.goo.gl/hHfGeAt7Pdbi1keAA" target="_blank" rel="noopener noreferrer">Open the map with directions to the <span class="contact-card__nowrap">office<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                </div>
+              </li>
+              <li class="contact-card">
+                <i class="bi bi-telephone contact-card__icon" aria-hidden="true"></i>
+                <div>
+                  <h3 class="contact-card__title">Tel/Fax</h3>
+                  <a class="contact-card__link" href="tel:+48574317777">+48 574 317 777</a>
+                </div>
+              </li>
+              <li class="contact-card">
+                <i class="bi bi-envelope contact-card__icon" aria-hidden="true"></i>
+                <div>
+                  <h3 class="contact-card__title">Email</h3>
+                  <a class="contact-card__link" href="mailto:info@luklog.pl">info@luklog.pl</a>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="contact-form-section" id="formularz" aria-labelledby="contact-form-title">
+            <h2 id="contact-form-title" class="service-title">Send us a message</h2>
+            <div class="contact-form-card">
+              <p class="contact-form__intro">We will reply to the email address you provide.</p>
+              <noscript><p class="contact-form__status contact-form__status--info">The form requires JavaScript. You can also email us directly at <a href="mailto:info@luklog.pl">info@luklog.pl</a>.</p></noscript>
+              <form id="contact-form" class="contact-form" method="post" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label contact-form__label" for="cf-name">Full name</label>
+                    <input class="form-control contact-form__input" id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+                    <p class="contact-form__error" id="cf-name-error" hidden></p>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label contact-form__label" for="cf-email">Email address</label>
+                    <input class="form-control contact-form__input" id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" spellcheck="false" required>
+                    <p class="contact-form__error" id="cf-email-error" hidden></p>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label contact-form__label" for="cf-phone">Phone (optional)</label>
+                    <input class="form-control contact-form__input" id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+                    <p class="contact-form__error" id="cf-phone-error" hidden></p>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label contact-form__label" for="cf-message">Message</label>
+                    <textarea class="form-control contact-form__input contact-form__textarea" id="cf-message" name="message" rows="6" maxlength="5000" required></textarea>
+                    <p class="contact-form__error" id="cf-message-error" hidden></p>
+                  </div>
+                </div>
+                <div class="contact-form__hp" aria-hidden="true">
+                  <label for="cf-website">Do not fill in this field</label>
+                  <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="contact-form__actions">
+                  <button type="submit" class="btn contact-form__submit">Send message</button>
+                </div>
+                <div id="contact-form-status" class="contact-form__status" role="status" aria-live="polite"></div>
+                <p class="contact-form__privacy">The controller of the data you provide in this form is LUKLOG Sp.&nbsp;z&nbsp;o.o. We process it to reply to your message (Article 6(1)(f) GDPR or, where the message concerns entering into a contract, Article 6(1)(b) GDPR). For more information, including your rights, see our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <section class="service-section service-section--white" aria-labelledby="data-title">
+      <div class="container-xl">
+        <div class="company-data">
+          <div>
+            <h2 class="service-title" id="data-title">Company details</h2>
+            <p class="service-text">The company’s registration documents – information from the National Court Register (KRS), REGON data and transport licences – can be downloaded as PDF files (in Polish).</p>
+            <a class="company-data__link" href="documents.html">Documents to download<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <dl class="company-details">
+            <div class="company-details__row">
+              <dt>Company name</dt>
+              <dd>LUKLOG Sp. z o.o.</dd>
+            </div>
+            <div class="company-details__row">
+              <dt>KRS</dt>
+              <dd>0000927504</dd>
+            </div>
+            <div class="company-details__row">
+              <dt>NIP (Tax ID)</dt>
+              <dd>5372661663</dd>
+            </div>
+            <div class="company-details__row">
+              <dt>REGON</dt>
+              <dd>520338015</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../vendor/jquery-3.3.1/jquery-3.3.1.js" integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60=" crossorigin="anonymous"></script>
+  <script>
+    $(function () {
+      $("#header").load("header.html", function () {
+        // The header arrives after the browser has already jumped to a #fragment (e.g. #formularz), so scroll there again.
+        // Instant, not smooth: a smooth scroll ended up to 32 px past the target while the rest of the page was loading.
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: 'instant' });
+      });
+      $("#footer").load("footer.html");
+    });
+  </script>
+</body>
+
+</html>

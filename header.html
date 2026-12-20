@@ -34,9 +34,27 @@
                     <div class="navbar-nav ms-auto text-uppercase nawigacyja">
                         <a class="nav-link" href="index.html">Strona główna</a>
                         <a class="nav-link" href="about.html">O Firmie</a>
+                        <div class="nav-services">
+                            <button class="nav-link nav-services__button" type="button" aria-expanded="false" aria-controls="navServicesMenu">Usługi</button>
+                            <ul class="nav-services__menu" id="navServicesMenu" hidden>
+                                <li><a href="spedycja.html">Spedycja</a></li>
+                                <li><a href="transport-krajowy.html">Transport krajowy</a></li>
+                                <li><a href="transport-miedzynarodowy.html">Transport międzynarodowy</a></li>
+                                <li><a href="logistyka.html">Logistyka</a></li>
+                            </ul>
+                        </div>
                         <a class="nav-link" href="documents.html">Dokumenty</a>
                         <a class="nav-link" href="contact.html">Kontakt</a>
                     </div>
+                </div>
+                <div class="lang-switch">
+                    <button class="lang-switch__button" type="button" aria-expanded="false" aria-controls="langSwitchMenu">
+                        <span class="visually-hidden">Język: polski</span><img class="lang-switch__flag" src="media/flag-pl.svg" alt="" width="24" height="16">
+                    </button>
+                    <ul class="lang-switch__menu" id="langSwitchMenu" hidden>
+                        <li><a href="index.html" data-lang-base="" hreflang="pl" lang="pl" aria-current="true"><img class="lang-switch__flag" src="media/flag-pl.svg" alt="" width="24" height="16">Polski</a></li>
+                        <li><a href="en/index.html" data-lang-base="en/" hreflang="en" lang="en"><img class="lang-switch__flag" src="media/flag-gb.svg" alt="" width="24" height="16">English</a></li>
+                    </ul>
                 </div>
             </div>
         </nav>
@@ -44,10 +62,16 @@
     <script>
         (() => {
             const currentPage = location.pathname.split("/").pop() || "index.html";
-            document.querySelectorAll("#navbarNavAltMarkup a.nav-link").forEach((link) => {
+            document.querySelectorAll("#navbarNavAltMarkup a[href]").forEach((link) => {
                 const linkPage = new URL(link.href, location.href).pathname.split("/").pop();
                 if (linkPage === currentPage) link.setAttribute("aria-current", "page");
                 else link.removeAttribute("aria-current");
+            });
+
+            // On a service page the "Services" toggle is highlighted like an active menu item.
+            document.querySelectorAll("#navbarNavAltMarkup .nav-services").forEach((group) => {
+                const button = group.querySelector(".nav-services__button");
+                if (button) button.classList.toggle("is-current", !!group.querySelector('a[aria-current="page"]'));
             });
         })();
 
@@ -77,5 +101,94 @@
                     setExpanded(false, true);
                 }
             });
+        })();
+
+        (() => {
+            const group = document.querySelector(".nav-services");
+            if (!group) return;
+
+            const button = group.querySelector(".nav-services__button");
+            const list = document.getElementById(button.getAttribute("aria-controls"));
+            if (!list) return;
+
+            const setOpen = (open, returnFocus = false) => {
+                button.setAttribute("aria-expanded", String(open));
+                list.hidden = !open;
+                if (returnFocus) button.focus();
+            };
+
+            button.addEventListener("click", () => {
+                setOpen(button.getAttribute("aria-expanded") !== "true");
+            });
+
+            list.addEventListener("click", (event) => {
+                if (event.target.closest("a")) setOpen(false);
+            });
+
+            // A click anywhere else (including the language switcher or the hamburger) closes the list.
+            document.addEventListener("click", (event) => {
+                if (!group.contains(event.target)) setOpen(false);
+            });
+
+            group.addEventListener("focusout", (event) => {
+                if (event.relatedTarget && !group.contains(event.relatedTarget)) setOpen(false);
+            });
+
+            // Capture phase: Esc closes only the services list, not the mobile menu as well.
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+                    event.stopImmediatePropagation();
+                    setOpen(false, true);
+                }
+            }, true);
+
+            window.addEventListener("pageshow", () => setOpen(false));
+        })();
+
+        (() => {
+            const switcher = document.querySelector(".lang-switch");
+            if (!switcher) return;
+
+            const button = switcher.querySelector(".lang-switch__button");
+            const list = document.getElementById(button.getAttribute("aria-controls"));
+            if (!list) return;
+
+            // The same page in the other language: about.html <-> en/about.html.
+            const currentPage = location.pathname.split("/").pop() || "index.html";
+            list.querySelectorAll("a[data-lang-base]").forEach((link) => {
+                link.setAttribute("href", link.dataset.langBase + currentPage);
+            });
+
+            const setOpen = (open, returnFocus = false) => {
+                button.setAttribute("aria-expanded", String(open));
+                list.hidden = !open;
+                if (returnFocus) button.focus();
+            };
+
+            button.addEventListener("click", () => {
+                setOpen(button.getAttribute("aria-expanded") !== "true");
+            });
+
+            list.addEventListener("click", (event) => {
+                if (event.target.closest("a")) setOpen(false);
+            });
+
+            document.addEventListener("click", (event) => {
+                if (!switcher.contains(event.target)) setOpen(false);
+            });
+
+            switcher.addEventListener("focusout", (event) => {
+                if (event.relatedTarget && !switcher.contains(event.relatedTarget)) setOpen(false);
+            });
+
+            // Capture phase: Esc closes only the language list, not the mobile menu as well.
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+                    event.stopImmediatePropagation();
+                    setOpen(false, true);
+                }
+            }, true);
+
+            window.addEventListener("pageshow", () => setOpen(false));
         })();
     </script>
