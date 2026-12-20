@@ -54,6 +54,23 @@ body {
     background-position: center;
 }
 
+@media (max-width: 575.98px) {
+    .welcome-bg {
+        background-image: linear-gradient(90deg, rgba(0, 51, 102, 0.92) 0%, rgba(0, 51, 102, 0.82) 70%, rgba(0, 51, 102, 0.68) 100%), url("../media/main.webp");
+        background-position: left center;
+    }
+
+    #welcome-title {
+        font-size: clamp(36px, 10vw, 44px);
+        line-height: 1.15;
+    }
+
+    .welcome {
+        margin-top: 144px;
+        margin-bottom: 48px;
+    }
+}
+
 .s1-title {
     font-size: 32px;
     font-weight: 700;
@@ -143,31 +160,54 @@ body {
     padding-bottom: 24px;
 }
 
-.s2-card-s:hover>a {
+.s2-card-s:hover>a,
+.s2-card-s:focus-within>a {
     position: absolute;
     bottom: 72px;
 }
 
-.s2-card-s:hover>.s2-card-more {
+.s2-card-s:hover>.s2-card-more,
+.s2-card-s:focus-within>.s2-card-more {
     position: absolute;
     visibility: visible;
     bottom: 36px;
 }
 
+.s2-card-s:focus-within>.s2-card-header {
+    width: auto;
+}
+
 #s2-card-s1 {
-    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 40%), url("../media/transport-krajowy.webp");
+    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 85%), url("../media/transport-krajowy.webp");
 }
 
 #s2-card-s2 {
-    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 40%), url("../media/logistyka.webp");
+    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 85%), url("../media/logistyka.webp");
 }
 
 #s2-card-s3 {
-    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 40%), url("../media/spedycja.webp");
+    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 85%), url("../media/spedycja.webp");
 }
 
 #s2-card-s4 {
-    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 40%), url("../media/livestock.webp");
+    background-image: linear-gradient(to top, #003366 0%, rgba(0, 51, 102, 0) 85%), url("../media/livestock.webp");
+}
+
+@media (max-width: 1399.98px) {
+    .s2-card-s {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .s2-card-s {
+        padding-left: 24px;
+    }
+
+    .s2-card-header {
+        font-size: clamp(28px, 8vw, 36px);
+        line-height: 1.15;
+    }
 }
 
 .prim-bg {
@@ -205,6 +245,32 @@ body {
     right: 0;
 }
 
+@media (max-width: 767.98px) {
+    .s4-comp + .col-md-6 {
+        margin-left: 0 !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .s4-comp {
+        height: auto;
+        padding: 0 0 15px;
+    }
+
+    .s4-comp-solid {
+        position: relative;
+        width: calc(100% - 15px);
+        height: auto;
+        aspect-ratio: 535 / 300;
+    }
+
+    .s4-comp-img {
+        width: calc(100% - 15px);
+        height: auto;
+        aspect-ratio: 535 / 300;
+    }
+}
+
 .btn-outline-primary {
     color: #003366;
     border-color: #003366;
@@ -213,6 +279,12 @@ body {
 .btn-outline-primary:hover {
     background-color: #003366;
     border-color: #003366;
+}
+
+.btn-outline-primary:focus-visible {
+    outline: 2px solid #003366;
+    outline-offset: 2px;
+    box-shadow: none;
 }
 
 .s5-comp {

@@ -64,3 +64,26 @@
 .black-text {
   color: black;
 }
+
+@media (max-width: 991.98px) {
+  .s1 .row {
+    column-gap: 3rem;
+  }
+
+  .s1-card-contact.me-5 {
+    margin-right: 0 !important;
+  }
+
+  .s1-card-contact {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .welcome-bg-contact {
+    background-image: linear-gradient(90deg, #003366 0%, rgba(0, 51, 102, 0.40) 40%, rgba(0, 51, 102, 0.40) 100%), url("../media/contact.webp");
+  }
+}
