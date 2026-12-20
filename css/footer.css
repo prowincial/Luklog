@@ -36,3 +36,23 @@ html.luklog-cc-open {
 html.luklog-cc-open body {
     padding-bottom: var(--luklog-cc-height, 0px);
 }
+
+/* Cookie banner: the library switches to a single row from 415 px, which clips the
+   buttons (longer Polish labels) up to tablet widths. Keep the stacked layout there. */
+@media (max-width: 767.98px) {
+    html .cc-window.cc-banner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    html .cc-window.cc-banner .cc-message {
+        margin-right: 0;
+        margin-bottom: 1em;
+    }
+
+    html .cc-window.cc-banner .cc-compliance {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+}

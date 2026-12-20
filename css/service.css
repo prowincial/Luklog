@@ -1,0 +1,465 @@
+/*
+ * Shared styles for the service pages (task 042):
+ * transport-krajowy.html, transport-miedzynarodowy.html, logistyka.html and their twins in en/.
+ * Pages set their own photos in the HTML (<img> elements), so this file is the same for all of them.
+ * The hero photo is an <img>, not a CSS background: url() inside a custom property set in a style
+ * attribute is resolved by Chrome against this stylesheet (css/), not against the page.
+ */
+
+body {
+  font-family: 'Raleway', sans-serif;
+}
+
+.service-page {
+  color: #333333;
+}
+
+.service-section {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.service-section--light {
+  background-color: #f8f9fa;
+}
+
+.service-section--white {
+  background-color: #fff;
+}
+
+.service-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #003366;
+  margin-bottom: 24px;
+}
+
+.service-text {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #4f4f4f;
+}
+
+.service-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Hero: photo + navy overlay + h1 ---------- */
+
+.service-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #003366;
+  color: #fff;
+}
+
+.service-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A page may move the focal point: style="--service-hero-position: 70% 60%" on the section */
+  object-position: var(--service-hero-position, center);
+}
+
+/* Dense on the left where the text is, so white text stays readable over light skies and glare */
+.service-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(0, 51, 102, 0.94) 0%,
+      rgba(0, 51, 102, 0.86) 40%,
+      rgba(0, 51, 102, 0.5) 65%,
+      rgba(0, 51, 102, 0.12) 100%);
+}
+
+.service-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: 128px;
+  padding-bottom: 112px;
+}
+
+.service-hero__inner {
+  max-width: 560px;
+}
+
+.service-hero__title {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.service-hero__lead {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.55;
+  margin-bottom: 40px;
+}
+
+/* ---------- Intro ---------- */
+
+.service-intro {
+  max-width: 860px;
+}
+
+/* ---------- Features: cards with Bootstrap Icons ---------- */
+
+.service-features__head {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+
+.service-features__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-feature {
+  background: #fff;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  padding: 32px;
+}
+
+.service-feature__icon {
+  display: block;
+  font-size: 40px;
+  line-height: 1;
+  color: #003366;
+  margin-bottom: 20px;
+}
+
+.service-feature__icon::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin-top: 20px;
+  background-color: #003366;
+}
+
+.service-feature__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.service-feature__text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4f4f4f;
+  margin-bottom: 0;
+}
+
+@media (min-width: 576px) {
+  .service-features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .service-features__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Four cards: 2 × 2, then one row of four */
+@media (min-width: 1200px) {
+  .service-features__grid--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .service-features__grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Split: photo + "how we work" steps ---------- */
+
+.service-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.service-split__media {
+  position: relative;
+  margin: 0 16px 16px 0;
+}
+
+/* Navy offset block behind the photo, as on the home page ("Luklog to logistyka") */
+.service-split__media::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: -16px;
+  bottom: -16px;
+  background-color: #003366;
+  border-radius: 4px;
+}
+
+.service-split__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+@media (min-width: 992px) {
+  .service-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 72px;
+  }
+
+  /* Photo on the right */
+  .service-split--reverse .service-split__media {
+    order: 2;
+  }
+}
+
+.service-steps {
+  counter-reset: service-step;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-step {
+  counter-increment: service-step;
+  position: relative;
+  padding-left: 64px;
+  margin-bottom: 28px;
+}
+
+.service-step:last-child {
+  margin-bottom: 0;
+}
+
+.service-step::before {
+  content: counter(service-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #003366;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 44px;
+  text-align: center;
+}
+
+.service-step__title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #333333;
+  margin-bottom: 6px;
+  padding-top: 10px;
+}
+
+.service-step__text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4f4f4f;
+  margin-bottom: 0;
+}
+
+/* ---------- Call to action (navy band) ---------- */
+
+.service-cta {
+  background-color: #003366;
+  color: #fff;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.service-cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.service-cta__title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.service-cta__text {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 0;
+  max-width: 640px;
+}
+
+.service-cta .btn-light {
+  color: #003366;
+  font-weight: 600;
+}
+
+/* ---------- Other services ---------- */
+
+.service-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .service-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.service-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px 32px;
+  background: #fff;
+  border: 1px solid #bdbdbd;
+  border-radius: 4px;
+  color: #333333;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.service-link:hover {
+  color: #333333;
+  border-color: #003366;
+  box-shadow: 0 6px 18px rgba(0, 51, 102, 0.12);
+}
+
+.service-link:focus-visible {
+  outline: 3px solid #003366;
+  outline-offset: 3px;
+}
+
+.service-link__icon {
+  font-size: 32px;
+  line-height: 1;
+  color: #003366;
+  margin-bottom: 16px;
+}
+
+.service-link__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #003366;
+  margin-bottom: 8px;
+}
+
+.service-link__text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4f4f4f;
+  margin-bottom: 16px;
+}
+
+.service-link__more {
+  margin-top: auto;
+  font-weight: 600;
+  color: #003366;
+}
+
+.service-link__more .bi {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.service-link:hover .service-link__more .bi {
+  transform: translateX(4px);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 991.98px) {
+  /* Text covers most of the width here, so the overlay is dense everywhere */
+  .service-hero::after {
+    background: linear-gradient(90deg,
+        rgba(0, 51, 102, 0.92) 0%,
+        rgba(0, 51, 102, 0.84) 70%,
+        rgba(0, 51, 102, 0.76) 100%);
+  }
+
+  .service-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .service-hero__content {
+    padding-top: 96px;
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .service-hero__title {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+
+  .service-hero__lead {
+    font-size: 18px;
+  }
+
+  .service-cta {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .service-section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .service-hero__content {
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+
+  .service-title,
+  .service-cta__title {
+    font-size: 28px;
+  }
+
+  .service-feature,
+  .service-link {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-link,
+  .service-link__more .bi {
+    transition: none;
+  }
+}
