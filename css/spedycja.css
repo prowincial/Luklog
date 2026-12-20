@@ -1,7 +1,7 @@
 .s1_text {
     font-size: 18px;
     font-weight: 400;
-    color: #828282;
+    color: #727272;
 }
 
 .welcome-spedycja {
@@ -57,4 +57,31 @@
 
 .s2-button {
     background: #003366;
+}
+
+@media (max-width: 1579.98px) {
+    .spedycja_shape,
+    .s2_shape {
+        width: 100%;
+        height: auto;
+    }
+
+    .s1_text_shape {
+        width: min(100%, 800px);
+        height: auto;
+    }
+
+    .s2_img {
+        position: relative;
+        width: min(100%, 450px);
+        height: auto;
+        aspect-ratio: 5 / 4;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 639.98px) {
+    .welcome-bg-spedycja {
+        background-image: linear-gradient(90deg, #003366 0%, rgba(0, 51, 102, 0.45) 40%), url("../media/spedycja1.webp");
+    }
 }

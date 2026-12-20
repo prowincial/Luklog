@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>O Nas</title>
   <link rel="icon" href="media/favicon.webp">
   <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -23,6 +24,7 @@
 
 <body>
   <div id="header"></div>
+  <main>
   <section>
     <div class="position-relative overflow-hidden text-reg welcome-bg-about">
       <div class="container-xl welcome-about">
@@ -33,11 +35,11 @@
   <div class="overflow-hidden bg-light text-reg">
     <div class="container-xl">
       <div class="row my-5" id="logist">
-        <h1 class="s1-title">Luklog to logistyka</h1>
-        <div class="col-4 my-3">
+        <h2 class="h1 s1-title">Luklog to logistyka</h2>
+        <div class="col-12 col-lg-4 my-3">
           <p class="sub">Dlaczego powinieneś nam zaufać? Działamy sprawnie, dotrzymując najkrótszych terminów. Współpracując z nami możecie być Państwo pewni, że nie będzie żadnych opóźnień w odprawie celnej towarów. Udzielamy pomocy na każdym etapie transportu — od pakowania przez magazynowanie po procedury celne — aby ułatwić klientom pracę i zredukować ich obciążenie.</p>
         </div>
-        <div class="col-4 offset-md-3 my-3 me-5">
+        <div class="col-12 col-lg-4 offset-lg-3 my-3 me-lg-5">
           <p class="sub">Korzyści ze współpracy z nami to przede wszystkim ergonomiczność, zmniejszenie operacji administracyjnych, pewność dostaw. Aby zajmować w przyszłości na globalnym rynku pozycję konkurencyjną, rozwój jest koniecznością. Doskonalimy swoją pracę poprzez dynamiczne i efektywne reagowanie na potrzeby klientów na stale zmieniającym się rynku.</p>
         </div>
       </div>
@@ -46,8 +48,8 @@
   <div class="position-relative overflow-hidden bg-light text-reg">
     <div class="container-xl">
       <div class="row justify-content-between my-5">
-        <div class="col-4 mt-5">
-          <h1 class="s1-title mb-4">Nasze podejście</h1>
+        <div class="col-12 col-lg-4 mt-5">
+          <h2 class="h1 s1-title mb-4">Nasze podejście</h2>
           <ul class="nav nav-tabs mb-3" id="ex1" role="tablist">
             <li class="nav-item" role="presentation">
               <a class="nav-link tabs-about active" id="ex1-tab-1" data-mdb-toggle="tab" href="#ex1-tabs-1" role="tab" aria-controls="ex1-tabs-1" aria-selected="true">Wspólpraca</a>
@@ -75,14 +77,39 @@
             </div>
           </div>
         </div>
-        <div class="col-4 s3-comp-about">
+        <div class="col-12 col-lg-4 s3-comp-about">
           <div class="s3-comp-solid-about"></div>
           <div class="s3-comp-img-about"></div>
         </div>
       </div>
     </div>
   </div>
+  </main>
   <div id="footer"></div>
+  <script>
+    (function () {
+      var list = document.getElementById('ex1');
+      if (!window.mdb || !list) return;
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      function sync() {
+        var sel = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] ||
+          tabs.filter(function (t) { return t.classList.contains('active'); })[0] || tabs[0];
+        tabs.forEach(function (t) { t.setAttribute('tabindex', t === sel ? '0' : '-1'); });
+      }
+      new MutationObserver(sync).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+      list.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(document.activeElement), n = -1;
+        if (i < 0 || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = tabs.length - 1;
+        else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); tabs[i].click(); return; }
+        if (n >= 0) { e.preventDefault(); tabs[n].focus(); }
+      });
+      sync();
+    })();
+  </script>
 </body>
 
 </html>

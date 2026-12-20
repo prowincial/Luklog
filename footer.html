@@ -1,30 +1,21 @@
-<!DOCTYPE html>
-<html lang="pl">
-
-<head>
-    <meta charset="utf-8">
-    <title>Luklog</title>
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.1.0/cookieconsent.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-</head>
-
-<body>
     <footer>
         <div class="overflow-hidden primary-background text-reg">
             <div class="position-relative container-xl">
                 <div class="row my-5">
-                    <div class="col-2 me-4">
-                        <h1 class="footer-heading text-uppercase">Luklog™</h1>
+                    <div class="col-12 col-md-2 me-md-4">
+                        <h2 class="footer-heading text-uppercase">Luklog™</h2>
                     </div>
                     <div class="col-md-6 my-auto position-relative">
                         <div class="row mb-4">
-                            <h1 class="footer-heading">Dane kontaktowe</h1>
+                            <h2 class="footer-heading">Dane kontaktowe</h2>
                         </div>
                         <div class="row">
                             <div class="col-sm-6 d-flex text-light">
-                                <a href="https://maps.app.goo.gl/hHfGeAt7Pdbi1keAA" target="_blank">
+                                <a href="https://maps.app.goo.gl/hHfGeAt7Pdbi1keAA" target="_blank" rel="noopener noreferrer" aria-label="Otwórz mapę dojazdu do biura">
                                     <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>
                                 </a>
                                 <p>
@@ -35,7 +26,7 @@
                                 </p>
                             </div>
                             <div class="col-sm-6 d-flex text-light">
-                                <a href="tel:+48574317777">
+                                <a href="tel:+48574317777" aria-label="Zadzwoń pod numer +48 574 317 777">
                                     <i class="bi bi-telephone me-2" aria-hidden="true"></i>
                                 </a>
                                 <p>
@@ -46,7 +37,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row text-light mb-3">© 2017 — 2025</div>
+                <div class="row text-light mb-3">© 2017 — 2027</div>
             </div>
         </div>
     </footer>
@@ -72,7 +63,7 @@
             return null;
         }
 
-        window.addEventListener("load", function () {
+        function initCookieConsent() {
             if (getCookie("cookieConsent")) {
                 console.log("Cookie consent already given. No banner shown.");
                 return;
@@ -95,7 +86,7 @@
                 "type": "opt-in",
                 "layout": "basic",
                 "elements": {
-                    "messagelink": '<span id="cookieconsent:desc" class="cc-message">{{message}} <a aria-label="learn more about cookies" tabindex="0" class="cc-link" href="{{href}}" target="_blank">{{link}}</a></span>',
+                    "messagelink": '<span id="cookieconsent:desc" class="cc-message">{{message}} <a aria-label="learn more about cookies" tabindex="0" class="cc-link" href="{{href}}" target="_blank" rel="noopener noreferrer">{{link}}</a></span>',
                     "deny": '<button type="button" class="cc-btn cc-deny">{{deny}}</button>',
                     "dismiss": '<button type="button" class="cc-btn cc-dismiss">{{dismiss}}</button>',
                     "allow": '<button type="button" class="cc-btn cc-allow">{{allow}}</button>'
@@ -142,9 +133,47 @@
                 console.log("Cookies disabled.");
                 // Block all non-essential cookies
             }
-        });
+        }
+
+        // Reserve space under the fixed banner while it is open, so focused
+        // elements and the end of the page are not hidden behind it (A11Y-02).
+        function watchCookieBanner() {
+            let banner = document.querySelector(".cc-window.cc-bottom");
+            if (!banner) return;
+            let root = document.documentElement;
+
+            function update() {
+                let open = banner.style.display !== "none" && !banner.classList.contains("cc-invisible");
+                if (open) {
+                    let space = Math.max(0, Math.ceil(root.clientHeight - banner.getBoundingClientRect().top));
+                    root.style.setProperty("--luklog-cc-height", space + "px");
+                    root.classList.add("luklog-cc-open");
+                } else {
+                    root.classList.remove("luklog-cc-open");
+                    root.style.removeProperty("--luklog-cc-height");
+                }
+            }
+
+            new MutationObserver(update).observe(banner, { attributes: true, attributeFilter: ["class", "style"] });
+            window.addEventListener("resize", update);
+            update();
+        }
+
+        // footer.html is inserted with jQuery .load(): on some pages this happens
+        // after the window "load" event, and cookieconsent.min.js may still be loading.
+        function startCookieConsent(tries) {
+            tries = tries || 0;
+            if (window.cookieconsent && window.cookieconsent.initialise) {
+                initCookieConsent();
+                watchCookieBanner();
+            } else if (tries < 600) {
+                setTimeout(function () { startCookieConsent(tries + 1); }, 50);
+            }
+        }
+
+        if (document.readyState === "complete") {
+            startCookieConsent();
+        } else {
+            window.addEventListener("load", function () { startCookieConsent(); });
+        }
     </script>
-
-</body>
-
-</html>

@@ -1,6 +1,7 @@
 .tabs-title {
     font-size: 24px;
     font-weight: 600;
+    line-height: 1.2;
     color: #000000;
 }
 
@@ -34,3 +35,58 @@
     line-height: 84.5px;
 }
 
+@media (max-width: 1399.98px) {
+    .document-container {
+        width: 100%;
+        height: auto;
+    }
+
+    .document-container > .row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin: 0;
+    }
+
+    .document-container > .row > .col {
+        display: flex;
+        justify-content: center;
+        width: auto;
+        padding: 0;
+        margin: 3rem 0 !important;
+    }
+
+    .document-box {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .document-container > .row {
+        grid-template-columns: repeat(2, minmax(0, 250px));
+        justify-content: center !important;
+        gap: 16px;
+    }
+
+    .document-container > .row > .col:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .document-container > .row {
+        grid-template-columns: minmax(0, 250px);
+        gap: 0;
+    }
+
+    .document-container > .row > .col:last-child {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .welcome-background {
+        background-image: linear-gradient(90deg, #003366 0%, rgba(0, 51, 102, 0.34) 40%, rgba(0, 51, 102, 0.34) 100%), url("../media/doc.webp");
+    }
+}

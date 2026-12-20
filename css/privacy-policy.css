@@ -17,6 +17,10 @@ h1, h2 {
     color: #003366;
 }
 
+header h1 {
+    color: #fff;
+}
+
 main {
     padding: 20px;
     padding-bottom: 60px; /* Add padding to the bottom to avoid overlap with the footer */
@@ -34,4 +38,15 @@ footer {
     position: fixed;
     bottom: 0;
     width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 767.98px) {
+    main {
+        padding-bottom: 20px;
+    }
+
+    footer {
+        position: static;
+    }
 }
