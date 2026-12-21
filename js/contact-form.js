@@ -11,7 +11,7 @@
   // var ENDPOINT = 'https://script.google.com/macros/s/AKfy.../exec';
   // While it is empty, the form does not send anything and asks visitors
   // to write to info@luklog.pl instead.
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwervH5C4X6PjAi3cm1eIw5nxwIOndWFkr8KnFfNW9CMCStFV4U7_Vg1X7oRiVMfvkx/exec';
 
   var CONTACT_EMAIL = 'info@luklog.pl';
   var TIMEOUT_MS = 30000;
