@@ -354,3 +354,28 @@
 | --- | --- | --- |
 | E-mail | Email | заголовок карточки (в EN — как в подвале и в 040) |
 | (otwiera się w nowej karcie) | (opens in a new tab) | `visually-hidden`, конец имени ссылки на карту (`target="_blank"`) |
+
+### 057 — Новогодний режим
+
+| Польский | Английский | Где / примечание |
+| --- | --- | --- |
+| Tryb świąteczny | Holiday mode | переключатель в шапке: `visually-hidden` имя кнопки и `title` |
+| Tryb świąteczny – bez padającego śniegu, bo w systemie ograniczono animacje | Holiday mode – no falling snow, because your system is set to reduce motion | `title` переключателя (`data-reduced-title`), когда режим включён, а в системе включено «уменьшение движения» |
+
+### 058 — Политика конфиденциальности: выбор новогоднего режима
+
+Новый текст в конце раздела 6 «Pliki cookie / Cookies» обеих политик. Название переключателя — как в 057.
+
+| Польский | Английский | Где / примечание |
+| --- | --- | --- |
+| Data ostatniej aktualizacji: 21 grudnia 2026 r. | Last updated: 21 December 2026. | дата политики |
+| pamięć przeglądarki (`localStorage`) | your browser’s local storage (`localStorage`) | раздел 6 |
+| tryb świąteczny (świąteczne logo i padający śnieg) | the holiday mode (the holiday logo and falling snow) | раздел 6; «Tryb świąteczny / Holiday mode» в кавычках — имя переключателя |
+| przełącznik „Tryb świąteczny” w nagłówku strony | the “Holiday mode” switch in the page header | раздел 6 |
+| sezon świąteczny od 1 grudnia do 31 stycznia albo pozostała część roku | the holiday season from 1 December to 31 January, or the rest of the year | раздел 6, «okres / period», к которому относится выбор |
+| jest pomijany i nadpisywany przy kolejnym użyciu przełącznika | is ignored and overwritten the next time you use the switch | раздел 6 |
+| nie jest przesyłana na serwer i nie służy do identyfikacji Państwa | is not sent to the server and is not used to identify you | раздел 6 |
+| niezbędne do działania funkcji, o którą Państwo proszą | strictly necessary for the function you ask for | раздел 6; «niezbędne / strictly necessary» — как у cookie выше |
+| zgodnie z przepisami Prawa komunikacji elektronicznej nie wymaga zgody | under the Polish Electronic Communications Law it does not require your consent | раздел 6; без номера статьи, как в разделе 2 |
+| usuwając dane tej strony w ustawieniach przeglądarki | by clearing this website’s data in your browser settings | раздел 6 |
+| tryb świąteczny będzie włączany i wyłączany automatycznie według daty | the holiday mode will switch on and off automatically by date | раздел 6 |

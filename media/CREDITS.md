@@ -46,10 +46,13 @@ The original files `about.webp`, `doc.webp`, `klient1.webp`, `luklogCar.webp`, `
 
 ## 053 — Home page, "Luklog to logistyka" block
 
-`home-logistyka-2.webp` is the photo of the "Luklog to logistyka" block on both home pages (`index.html`, `en/index.html`); it replaced `home-luklog.webp`. Licence checked on the photo page on 2026-12-20: "Free to use under the Unsplash License" (not Unsplash+). Downloaded: 2026-12-20.
+`home-logistyka-3.webp` is the photo of the "Luklog to logistyka" block on both home pages (`index.html`, `en/index.html`); it replaced `home-luklog.webp`. Licence checked on the photo page on 2026-12-21: "Free to use under the Unsplash License" (not Unsplash+). Downloaded: 2026-12-21.
 
 | File | Size | Photo page | Author | Licence | Original | Processing |
 | --- | --- | --- | --- | --- | --- | --- |
-| `home-logistyka-2.webp` | 1000×667 | https://unsplash.com/photos/red-semi-truck-parked-at-industrial-lot-qNjmQiXsz_g | Troy Mortier (@troyscanon) | Unsplash License | 5729×3819 | crop 4118×2745 from x=1074, y=358, resize, Display P3 → sRGB, q85 |
+| `home-logistyka-3.webp` | 1000×667 | https://unsplash.com/photos/a-white-mercedes-benz-semi-truck-with-a-trailer-parked-outdoors-Q1KGTcNkpsc | Dextar Studio (@dextarstudio) | Unsplash License | 4240×2832 | mild white balance (6500 → 7200 K), dealer URL on the sun visor removed, crop 4240×2827 from y=0, resize, q85 |
 
-The first photo chosen for this block (`home-logistyka.webp`, https://unsplash.com/photos/a-person-loading-a-large-truck-h9F2mPCfUKk, Krisana Nakajo, Unsplash License) was replaced on 2026-12-20 at the user's request (a photo without people) and deleted from the site.
+Earlier photos for this block were replaced on 2026-12-20/21 at the user's request and deleted from the site:
+
+- `home-logistyka.webp` — https://unsplash.com/photos/a-person-loading-a-large-truck-h9F2mPCfUKk, Krisana Nakajo, Unsplash License (people in the frame);
+- `home-logistyka-2.webp` — https://unsplash.com/photos/red-semi-truck-parked-at-industrial-lot-qNjmQiXsz_g, Troy Mortier, Unsplash License (red truck did not fit the site palette).
