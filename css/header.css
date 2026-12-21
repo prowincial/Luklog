@@ -297,3 +297,121 @@ body {
         transition: none;
     }
 }
+
+/* Holiday mode (task 057): the switch, all year round.
+   On: navy track, white knob with a snowflake on the right. Off: grey track, knob on the left.
+   The button is a 44x44 px touch target; the pill inside is 36x20 px, so the nav height does not change. */
+.holiday-switch {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.holiday-switch__track {
+    position: relative;
+    display: block;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: #868e96;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.holiday-switch__knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #adb5bd;
+    font-size: 11px;
+    line-height: 1;
+    transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.holiday-switch[aria-pressed="true"] .holiday-switch__track {
+    background-color: #003366;
+}
+
+.holiday-switch[aria-pressed="true"] .holiday-switch__knob {
+    color: #003366;
+    transform: translateX(16px);
+}
+
+.holiday-switch:hover .holiday-switch__track {
+    background-color: #6c757d;
+}
+
+.holiday-switch[aria-pressed="true"]:hover .holiday-switch__track {
+    background-color: #0056b3;
+}
+
+.holiday-switch:focus {
+    outline: none;
+}
+
+.holiday-switch:focus-visible .holiday-switch__track {
+    outline: 2px solid #003366;
+    outline-offset: 2px;
+}
+
+/* Where the switch is (user's decision of 2026-12-21): in the top bar, left of the social icons.
+   The top bar is hidden below 768 px, so there a second switch with the same state stands before
+   the flag and the hamburger. Only one of the two is displayed (and in the accessibility tree). */
+.holiday-switch--top {
+    align-self: center;
+    margin-right: 8px;
+}
+
+@media (min-width: 768px) {
+    .holiday-switch--nav {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* The logo's right margin goes, so that logo, switch, flag and hamburger fit in one row at 320 px. */
+    .holiday-switch--nav {
+        order: 1;
+        margin-left: auto;
+    }
+
+    .holiday-switch--nav + .lang-switch {
+        margin-left: 0;
+    }
+
+    .navbar-expand-lg .navbar-brand {
+        margin-right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .holiday-switch__track,
+    .holiday-switch__knob {
+        transition: none;
+    }
+}
+
+/* Holiday logo (media/logo-holiday.webp, task 055), 139x108 instead of 116x90, so that "Luklog" is
+   nearly as large as in the normal logo. The Santa hat reaches up into the nav padding and the branch
+   down into it: the negative margins leave the layout box of the normal logo (132 px wide file shown
+   90.078 px tall), so the nav height and the menu position do not change. The left margin lines up
+   the "L" with the normal logo. */
+.holiday-mode .navbar-brand img {
+    display: block;
+    width: 139px;
+    max-width: none;
+    height: 108px;
+    margin: -8px 0 -9.921875px -5px;
+}

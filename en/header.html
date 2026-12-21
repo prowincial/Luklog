@@ -14,6 +14,11 @@
                         </a>
                     </div>
                     <div class="navbar-nav ms-auto social-icons">
+                        <button class="holiday-switch holiday-switch--top" type="button" aria-pressed="false" title="Holiday mode"
+                            data-reduced-title="Holiday mode – no falling snow, because your system is set to reduce motion" data-script="../js/holiday.js">
+                            <span class="visually-hidden">Holiday mode</span>
+                            <span class="holiday-switch__track" aria-hidden="true"><span class="holiday-switch__knob"><i class="bi bi-snow"></i></span></span>
+                        </button>
                         <a class="nav-link" href="#"><i class="bi bi-facebook" aria-hidden="true"></i></a>
                         <a class="nav-link" href="#"><i class="bi bi-twitter" aria-hidden="true"></i></a>
                         <a class="nav-link" href="#"><i class="bi bi-instagram" aria-hidden="true"></i></a>
@@ -25,7 +30,7 @@
         <hr class="myhrline">
         <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <div class="container-xl">
-                <a class="navbar-brand" href="index.html"><img src="../media/logo.webp" alt="Luklog" width="132" height="90"></a>
+                <a class="navbar-brand" href="index.html"><img src="../media/logo.webp" alt="Luklog" width="132" height="90" data-holiday-src="../media/logo-holiday.webp"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
                     aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -47,6 +52,12 @@
                         <a class="nav-link" href="contact.html">Contact</a>
                     </div>
                 </div>
+                <!-- Holiday mode switch for screens < 768 px, where the top bar is hidden; the same state as the one in the top bar. -->
+                <button class="holiday-switch holiday-switch--nav" type="button" aria-pressed="false" title="Holiday mode"
+                    data-reduced-title="Holiday mode – no falling snow, because your system is set to reduce motion">
+                    <span class="visually-hidden">Holiday mode</span>
+                    <span class="holiday-switch__track" aria-hidden="true"><span class="holiday-switch__knob"><i class="bi bi-snow"></i></span></span>
+                </button>
                 <div class="lang-switch">
                     <button class="lang-switch__button" type="button" aria-expanded="false" aria-controls="langSwitchMenu">
                         <span class="visually-hidden">Language: English</span><img class="lang-switch__flag" src="../media/flag-gb.svg" alt="" width="24" height="16">
@@ -60,6 +71,79 @@
         </nav>
     </header>
     <script>
+        (() => {
+            // Holiday mode (task 057). The mode is chosen here, while jQuery inserts the header and before
+            // the browser paints it, so the logo never changes after the page has loaded. Clicks, the snow
+            // and "reduce motion" are handled by js/holiday.js, which is loaded at the end.
+            // Two switches with one state: in the top bar (>= 768 px) and next to the flag (< 768 px, where
+            // the top bar is hidden). Only one of them is displayed at a time.
+            const toggles = document.querySelectorAll(".holiday-switch");
+            const logo = document.querySelector(".navbar-brand img");
+            const loader = document.querySelector(".holiday-switch[data-script]");
+            if (!toggles.length || !logo || !loader) return;
+
+            const STORAGE_KEY = "luklog-holiday";
+            const looks = {
+                normal: { src: logo.getAttribute("src"), width: logo.getAttribute("width"), height: logo.getAttribute("height") },
+                holiday: { src: logo.dataset.holidaySrc, width: "139", height: "108" },
+            };
+
+            // The season runs from 1 December 00:00 to 31 January 23:59:59, visitor's local time ("2026-27");
+            // the rest of the year is the off-season ("off-2027"). A saved choice counts only in its own period,
+            // so the mode switches itself on again next December.
+            const seasonOf = (date) => {
+                const year = date.getFullYear();
+                const month = date.getMonth();
+                if (month === 11) return { key: `${year}-${String(year + 1).slice(-2)}`, inSeason: true };
+                if (month === 0) return { key: `${year - 1}-${String(year).slice(-2)}`, inSeason: true };
+                return { key: `off-${year}`, inSeason: false };
+            };
+
+            const decide = () => {
+                const season = seasonOf(new Date());
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                    if (saved && saved.season === season.key && typeof saved.on === "boolean") return saved.on;
+                } catch (error) {
+                    // No storage (blocked, private mode) or a damaged value: the season default.
+                }
+                return season.inSeason;
+            };
+
+            let on = false;
+            const apply = (value) => {
+                on = value;
+                const look = on ? looks.holiday : looks.normal;
+                document.documentElement.classList.toggle("holiday-mode", on);
+                ["src", "width", "height"].forEach((name) => {
+                    if (logo.getAttribute(name) !== look[name]) logo.setAttribute(name, look[name]);
+                });
+                toggles.forEach((toggle) => toggle.setAttribute("aria-pressed", String(on)));
+            };
+
+            window.LuklogHoliday = {
+                STORAGE_KEY,
+                seasonOf,
+                toggles,
+                isOn: () => on,
+                refresh: () => apply(decide()),
+                set: (value) => {
+                    apply(value);
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify({ season: seasonOf(new Date()).key, on: value }));
+                    } catch (error) {
+                        // Not saved: the choice lasts until the next page.
+                    }
+                },
+            };
+            apply(decide());
+
+            // Not a <script src> in the markup: jQuery would fetch it with a synchronous XHR.
+            const script = document.createElement("script");
+            script.src = loader.dataset.script;
+            document.body.appendChild(script);
+        })();
+
         (() => {
             const currentPage = location.pathname.split("/").pop() || "index.html";
             document.querySelectorAll("#navbarNavAltMarkup a[href]").forEach((link) => {
